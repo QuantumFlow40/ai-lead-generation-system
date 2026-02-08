@@ -145,9 +145,7 @@ class TestMainCLI:
         mock_scraper_class.return_value = mock_scraper
 
         # Mock sys.argv
-        with patch(
-            "sys.argv", ["main.py", "--industry", "SaaS", "--limit", "3"]
-        ):
+        with patch("sys.argv", ["main.py", "--industry", "SaaS", "--limit", "3"]):
             try:
                 from src.main import main
 

@@ -56,20 +56,52 @@ class ProspectScraper:
     }
 
     FIRST_NAMES = [
-        "Thomas", "Michael", "Andreas", "Stefan", "Christian", "Markus",
-        "Klaus", "Jürgen", "Alexander", "Martin", "Peter", "Wolfgang",
-        "Sabine", "Petra", "Monika", "Andrea", "Julia", "Anna",
+        "Thomas",
+        "Michael",
+        "Andreas",
+        "Stefan",
+        "Christian",
+        "Markus",
+        "Klaus",
+        "Jürgen",
+        "Alexander",
+        "Martin",
+        "Peter",
+        "Wolfgang",
+        "Sabine",
+        "Petra",
+        "Monika",
+        "Andrea",
+        "Julia",
+        "Anna",
     ]
 
     LAST_NAMES = [
-        "Müller", "Schmidt", "Schneider", "Fischer", "Weber", "Meyer",
-        "Wagner", "Becker", "Schulz", "Hoffmann", "Koch", "Richter",
+        "Müller",
+        "Schmidt",
+        "Schneider",
+        "Fischer",
+        "Weber",
+        "Meyer",
+        "Wagner",
+        "Becker",
+        "Schulz",
+        "Hoffmann",
+        "Koch",
+        "Richter",
     ]
 
     JOB_TITLES = [
-        "CEO", "CTO", "CFO", "COO",
-        "VP of Sales", "VP of Marketing", "VP of Engineering",
-        "Head of Operations", "Head of Product", "Head of Business Development",
+        "CEO",
+        "CTO",
+        "CFO",
+        "COO",
+        "VP of Sales",
+        "VP of Marketing",
+        "VP of Engineering",
+        "Head of Operations",
+        "Head of Product",
+        "Head of Business Development",
     ]
 
     COMPANY_SIZES = ["1-10", "11-50", "51-200", "201-500", "500+"]
@@ -128,9 +160,11 @@ class ProspectScraper:
         """
         try:
             print(f"{Fore.CYAN}[*] Searching for prospects...")
-            print(f"{Fore.CYAN}Filters: Industry={self.industry or 'All'}, "
-                  f"Location={self.location or 'All'}, "
-                  f"Job Title={self.job_title or 'All'}")
+            print(
+                f"{Fore.CYAN}Filters: Industry={self.industry or 'All'}, "
+                f"Location={self.location or 'All'}, "
+                f"Job Title={self.job_title or 'All'}"
+            )
 
             # TODO: Replace with real scraping logic
             # Example integration points:
@@ -146,7 +180,7 @@ class ProspectScraper:
             filtered_prospects = self._apply_filters(prospects)
 
             # Limit results
-            limited_prospects = filtered_prospects[:self.limit]
+            limited_prospects = filtered_prospects[: self.limit]
 
             print(f"{Fore.GREEN}[+] Found {len(limited_prospects)} prospects")
             return limited_prospects
@@ -183,11 +217,7 @@ class ProspectScraper:
         return processed_prospects
 
     def _create_prospect(
-        self,
-        company_name: str,
-        location: str,
-        industry: str,
-        domain: str
+        self, company_name: str, location: str, industry: str, domain: str
     ) -> Dict[str, str]:
         """Create a single prospect with complete information.
 
@@ -240,13 +270,19 @@ class ProspectScraper:
         filtered = prospects
 
         if self.industry:
-            filtered = [p for p in filtered if p["industry"].lower() == self.industry.lower()]
+            filtered = [
+                p for p in filtered if p["industry"].lower() == self.industry.lower()
+            ]
 
         if self.location:
-            filtered = [p for p in filtered if p["location"].lower() == self.location.lower()]
+            filtered = [
+                p for p in filtered if p["location"].lower() == self.location.lower()
+            ]
 
         if self.job_title:
-            filtered = [p for p in filtered if self.job_title.lower() in p["job_title"].lower()]
+            filtered = [
+                p for p in filtered if self.job_title.lower() in p["job_title"].lower()
+            ]
 
         if self.company_size:
             filtered = [p for p in filtered if p["company_size"] == self.company_size]

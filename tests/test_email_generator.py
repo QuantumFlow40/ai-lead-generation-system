@@ -66,7 +66,9 @@ class TestEmailGenerator:
 
         num_variants = 5
         generator = EmailGenerator(api_key="test-key")
-        emails = generator.generate_emails([enriched_prospect], num_variants=num_variants)
+        emails = generator.generate_emails(
+            [enriched_prospect], num_variants=num_variants
+        )
 
         assert len(emails) == num_variants
 

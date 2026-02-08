@@ -118,9 +118,15 @@ def print_prospect_preview(prospects: List[Dict[str, Any]], limit: int = 3) -> N
     print(f"{Fore.CYAN}{'='*80}{Style.RESET_ALL}\n")
 
     for i, prospect in enumerate(prospects[:limit], 1):
-        print(f"{Fore.YELLOW}{i}. {prospect.get('company_name', 'N/A')}{Style.RESET_ALL}")
-        print(f"   Contact: {prospect.get('contact_name', 'N/A')} - {prospect.get('job_title', 'N/A')}")
-        print(f"   Industry: {prospect.get('industry', 'N/A')} | Location: {prospect.get('location', 'N/A')}")
+        print(
+            f"{Fore.YELLOW}{i}. {prospect.get('company_name', 'N/A')}{Style.RESET_ALL}"
+        )
+        print(
+            f"   Contact: {prospect.get('contact_name', 'N/A')} - {prospect.get('job_title', 'N/A')}"
+        )
+        print(
+            f"   Industry: {prospect.get('industry', 'N/A')} | Location: {prospect.get('location', 'N/A')}"
+        )
         print(f"   Email: {prospect.get('email', 'N/A')}")
         print()
 
@@ -141,11 +147,17 @@ def print_enrichment_summary(prospects: List[Dict[str, Any]], limit: int = 2) ->
 
     for i, prospect in enumerate(prospects[:limit], 1):
         print(f"{Fore.YELLOW}{prospect.get('company_name', 'N/A')}{Style.RESET_ALL}")
-        print(f"{Fore.GREEN}Pain Points:{Style.RESET_ALL} {prospect.get('pain_points', 'N/A')[:100]}...")
-        print(f"{Fore.GREEN}Value Prop:{Style.RESET_ALL} {prospect.get('value_prop', 'N/A')[:100]}...")
+        print(
+            f"{Fore.GREEN}Pain Points:{Style.RESET_ALL} {prospect.get('pain_points', 'N/A')[:100]}..."
+        )
+        print(
+            f"{Fore.GREEN}Value Prop:{Style.RESET_ALL} {prospect.get('value_prop', 'N/A')[:100]}..."
+        )
         print()
 
-    print(f"{Fore.GREEN}[+] Successfully enriched {len(prospects)} prospects{Style.RESET_ALL}\n")
+    print(
+        f"{Fore.GREEN}[+] Successfully enriched {len(prospects)} prospects{Style.RESET_ALL}\n"
+    )
 
 
 def print_email_sample(emails: List[Dict[str, Any]], limit: int = 1) -> None:
@@ -166,7 +178,9 @@ def print_email_sample(emails: List[Dict[str, Any]], limit: int = 1) -> None:
         print()
 
     total_emails = len(emails)
-    print(f"{Fore.GREEN}[+] Generated {total_emails} total email variants{Style.RESET_ALL}\n")
+    print(
+        f"{Fore.GREEN}[+] Generated {total_emails} total email variants{Style.RESET_ALL}\n"
+    )
 
 
 def main() -> None:
@@ -199,7 +213,9 @@ def main() -> None:
         prospects = scraper.find_prospects()
 
         if not prospects:
-            print(f"{Fore.RED}[!] No prospects found. Try different search criteria.{Style.RESET_ALL}")
+            print(
+                f"{Fore.RED}[!] No prospects found. Try different search criteria.{Style.RESET_ALL}"
+            )
             sys.exit(1)
 
         print(f"{Fore.GREEN}[+] Found {len(prospects)} prospects{Style.RESET_ALL}")
@@ -221,11 +237,15 @@ def main() -> None:
 
         except Exception as e:
             print(f"{Fore.YELLOW}[!] Warning: Enrichment failed: {e}{Style.RESET_ALL}")
-            print(f"{Fore.YELLOW}    Continuing with un-enriched data...{Style.RESET_ALL}")
+            print(
+                f"{Fore.YELLOW}    Continuing with un-enriched data...{Style.RESET_ALL}"
+            )
             if args.verbose:
                 raise
     else:
-        print(f"{Fore.CYAN}[2/4] Skipping enrichment (--enrich not specified){Style.RESET_ALL}\n")
+        print(
+            f"{Fore.CYAN}[2/4] Skipping enrichment (--enrich not specified){Style.RESET_ALL}\n"
+        )
 
     # Step 3: Generate Emails (optional)
     all_emails = []
@@ -234,18 +254,21 @@ def main() -> None:
         try:
             generator = EmailGenerator(api_key=config.get("anthropic_api_key", ""))
             all_emails = generator.generate_emails(
-                prospects,
-                num_variants=args.email_variants
+                prospects, num_variants=args.email_variants
             )
             print_email_sample(all_emails)
 
         except Exception as e:
-            print(f"{Fore.YELLOW}[!] Warning: Email generation failed: {e}{Style.RESET_ALL}")
+            print(
+                f"{Fore.YELLOW}[!] Warning: Email generation failed: {e}{Style.RESET_ALL}"
+            )
             print(f"{Fore.YELLOW}    Continuing without emails...{Style.RESET_ALL}")
             if args.verbose:
                 raise
     else:
-        print(f"{Fore.CYAN}[3/4] Skipping email generation (--generate_emails not specified){Style.RESET_ALL}\n")
+        print(
+            f"{Fore.CYAN}[3/4] Skipping email generation (--generate_emails not specified){Style.RESET_ALL}\n"
+        )
 
     # Step 4: Save Results
     print(f"{Fore.CYAN}[4/4] Saving results...{Style.RESET_ALL}")
@@ -276,7 +299,9 @@ def main() -> None:
 
     # Print execution time
     elapsed_time = time.time() - start_time
-    print(f"{Fore.CYAN}Total execution time: {elapsed_time:.2f} seconds{Style.RESET_ALL}\n")
+    print(
+        f"{Fore.CYAN}Total execution time: {elapsed_time:.2f} seconds{Style.RESET_ALL}\n"
+    )
 
     print(f"{Fore.GREEN}{'='*80}{Style.RESET_ALL}")
     print(f"{Fore.GREEN}Pipeline completed successfully!{Style.RESET_ALL}")

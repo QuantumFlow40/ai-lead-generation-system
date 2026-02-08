@@ -57,6 +57,7 @@ class DataEnricher:
         if not self.mock_mode:
             try:
                 import anthropic
+
                 self.client = anthropic.Anthropic(api_key=self.api_key)
                 print(f"{Fore.GREEN}[+] API client initialized (Model: {self.model})")
             except Exception as e:
@@ -88,14 +89,18 @@ class DataEnricher:
 
             except Exception as e:
                 # On error, add prospect with mock data
-                print(f"\n{Fore.YELLOW}[!] Failed to enrich {prospect.get('company_name', 'Unknown')}: {e}")
+                print(
+                    f"\n{Fore.YELLOW}[!] Failed to enrich {prospect.get('company_name', 'Unknown')}: {e}"
+                )
                 print(f"{Fore.YELLOW}[!] Using mock data as fallback")
                 enriched = self._add_mock_enrichment(prospect)
                 enriched_prospects.append(enriched)
                 failed += 1
 
         # Print summary
-        print(f"{Fore.GREEN}[+] Enrichment complete: {successful} successful, {failed} failed")
+        print(
+            f"{Fore.GREEN}[+] Enrichment complete: {successful} successful, {failed} failed"
+        )
         return enriched_prospects
 
     def _enrich_single_prospect(self, prospect: Dict[str, str]) -> Dict[str, str]:
@@ -120,7 +125,7 @@ class DataEnricher:
                 response = self.client.messages.create(
                     model=self.model,
                     max_tokens=self.max_tokens,
-                    messages=[{"role": "user", "content": prompt}]
+                    messages=[{"role": "user", "content": prompt}],
                 )
 
                 # Parse response
@@ -133,7 +138,7 @@ class DataEnricher:
 
             except Exception as e:
                 if attempt < 2:  # Retry with exponential backoff
-                    delay = 2 ** attempt  # 1s, 2s, 4s
+                    delay = 2**attempt  # 1s, 2s, 4s
                     print(f"\n{Fore.YELLOW}[!] Attempt {attempt + 1} failed: {e}")
                     print(f"{Fore.YELLOW}[!] Retrying in {delay}s...")
                     time.sleep(delay)
@@ -217,16 +222,13 @@ Keep it professional and realistic for the German market."""
         mock_data = self._generate_mock_enrichment(
             prospect.get("industry", ""),
             prospect.get("job_title", ""),
-            prospect.get("company_name", "Unknown")
+            prospect.get("company_name", "Unknown"),
         )
         enriched.update(mock_data)
         return enriched
 
     def _generate_mock_enrichment(
-        self,
-        industry: str,
-        job_title: str,
-        company_name: str
+        self, industry: str, job_title: str, company_name: str
     ) -> Dict[str, str]:
         """Generate realistic mock enrichment data based on industry and role.
 
@@ -259,7 +261,9 @@ Keep it professional and realistic for the German market."""
         context = context_templates.get(industry, context_templates["Technology"])
 
         # Get appropriate pain points based on job title keywords
-        pain_points = pain_points_templates.get("VP", pain_points_templates["VP"])  # default
+        pain_points = pain_points_templates.get(
+            "VP", pain_points_templates["VP"]
+        )  # default
         for key in pain_points_templates:
             if key in job_title:
                 pain_points = pain_points_templates[key]
@@ -277,6 +281,7 @@ Keep it professional and realistic for the German market."""
 
 if __name__ == "__main__":
     from scraper import ProspectScraper
+
     print(f"{Fore.CYAN}{'='*60}\nDataEnricher Demo\n{'='*60}\n")
     scraper = ProspectScraper(industry="SaaS", limit=3)
     prospects = scraper.find_prospects()
@@ -285,7 +290,9 @@ if __name__ == "__main__":
     if enriched:
         print(f"\n{Fore.GREEN}Sample enriched prospect:")
         print(f"{Fore.CYAN}Company: {enriched[0]['company_name']}")
-        print(f"{Fore.CYAN}Contact: {enriched[0]['contact_name']}, {enriched[0]['job_title']}")
+        print(
+            f"{Fore.CYAN}Contact: {enriched[0]['contact_name']}, {enriched[0]['job_title']}"
+        )
         print(f"\n{Fore.YELLOW}Company Context:\n{enriched[0]['company_context']}")
         print(f"\n{Fore.YELLOW}Pain Points:\n{enriched[0]['pain_points']}")
         print(f"\n{Fore.YELLOW}Value Proposition:\n{enriched[0]['value_prop']}")

@@ -57,7 +57,12 @@ class TestLoadConfig:
         """Test config has all required keys."""
         config = load_config()
 
-        required_keys = ["anthropic_api_key", "default_model", "max_tokens", "rate_limit"]
+        required_keys = [
+            "anthropic_api_key",
+            "default_model",
+            "max_tokens",
+            "rate_limit",
+        ]
         for key in required_keys:
             assert key in config
 

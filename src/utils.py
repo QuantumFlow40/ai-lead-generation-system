@@ -109,7 +109,9 @@ def calculate_roi(
     manual_hours = manual_minutes / 60
     auto_hours = auto_minutes / 60
     time_saved_hours = manual_hours - auto_hours
-    time_saved_percent = (time_saved_hours / manual_hours * 100) if manual_hours > 0 else 0
+    time_saved_percent = (
+        (time_saved_hours / manual_hours * 100) if manual_hours > 0 else 0
+    )
 
     # Assume $50/hour labor cost
     cost_saved = time_saved_hours * 50
@@ -135,18 +137,12 @@ def print_roi_summary(num_leads: int) -> None:
     print(f"{Fore.YELLOW}ROI SUMMARY{Style.RESET_ALL}")
     print(f"{Fore.YELLOW}{'='*60}{Style.RESET_ALL}")
     print(f"{Fore.CYAN}Leads Processed:{Style.RESET_ALL} {num_leads}")
-    print(
-        f"{Fore.CYAN}Manual Time:{Style.RESET_ALL} ~{roi['manual_hours']} hours"
-    )
-    print(
-        f"{Fore.CYAN}Automated Time:{Style.RESET_ALL} ~{roi['auto_hours']} hours"
-    )
+    print(f"{Fore.CYAN}Manual Time:{Style.RESET_ALL} ~{roi['manual_hours']} hours")
+    print(f"{Fore.CYAN}Automated Time:{Style.RESET_ALL} ~{roi['auto_hours']} hours")
     print(
         f"{Fore.GREEN}Time Saved:{Style.RESET_ALL} {roi['time_saved_hours']} hours ({roi['time_saved_percent']}%)"
     )
-    print(
-        f"{Fore.GREEN}Cost Saved:{Style.RESET_ALL} ${roi['cost_saved']}"
-    )
+    print(f"{Fore.GREEN}Cost Saved:{Style.RESET_ALL} ${roi['cost_saved']}")
     print(f"{Fore.YELLOW}{'='*60}{Style.RESET_ALL}\n")
 
 

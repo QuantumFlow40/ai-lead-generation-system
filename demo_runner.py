@@ -94,7 +94,9 @@ def enrich_demo_prospects(prospects: List[Dict[str, str]]) -> List[Dict[str, Any
         enriched_prospect.update(enrichment_data)
         enriched.append(enriched_prospect)
 
-    print(f"{Fore.GREEN}[+] Successfully enriched {len(enriched)} prospects{Style.RESET_ALL}\n")
+    print(
+        f"{Fore.GREEN}[+] Successfully enriched {len(enriched)} prospects{Style.RESET_ALL}\n"
+    )
 
     # Show sample enrichment
     sample = enriched[0]
@@ -145,12 +147,16 @@ def generate_demo_emails(prospects: List[Dict[str, Any]]) -> List[Dict[str, str]
             }
             all_emails.append(email)
 
-    print(f"{Fore.GREEN}[+] Generated {len(all_emails)} email variants{Style.RESET_ALL}\n")
+    print(
+        f"{Fore.GREEN}[+] Generated {len(all_emails)} email variants{Style.RESET_ALL}\n"
+    )
 
     # Show sample email
     sample = all_emails[0]
     print(f"{Fore.YELLOW}Sample Email (Tone: {sample['tone']}){Style.RESET_ALL}")
-    print(f"{Fore.CYAN}To:{Style.RESET_ALL} {sample['contact_name']} at {sample['company_name']}")
+    print(
+        f"{Fore.CYAN}To:{Style.RESET_ALL} {sample['contact_name']} at {sample['company_name']}"
+    )
     print(f"{Fore.CYAN}Subject:{Style.RESET_ALL} {sample['subject']}")
     print(f"{Fore.CYAN}Body:{Style.RESET_ALL}")
     print(f"{sample['body']}\n")
@@ -164,7 +170,9 @@ def main() -> None:
 
     # Print banner
     print_banner()
-    print(f"{Fore.YELLOW}DEMO MODE - Using mock data (no API keys required){Style.RESET_ALL}\n")
+    print(
+        f"{Fore.YELLOW}DEMO MODE - Using mock data (no API keys required){Style.RESET_ALL}\n"
+    )
 
     # Step 1: Generate sample prospects
     print(f"{Fore.CYAN}[1/4] Finding prospects...{Style.RESET_ALL}")
@@ -197,10 +205,16 @@ def main() -> None:
     print(f"{Fore.CYAN}{'='*80}{Style.RESET_ALL}")
     print(f"{Fore.CYAN}DEMO COMPLETE{Style.RESET_ALL}")
     print(f"{Fore.CYAN}{'='*80}{Style.RESET_ALL}")
-    print(f"{Fore.GREEN}Processed:{Style.RESET_ALL} {len(prospects)} prospects in {elapsed:.2f} seconds")
+    print(
+        f"{Fore.GREEN}Processed:{Style.RESET_ALL} {len(prospects)} prospects in {elapsed:.2f} seconds"
+    )
     print(f"{Fore.GREEN}Generated:{Style.RESET_ALL} {len(emails)} personalized emails")
-    print(f"{Fore.GREEN}Avg time per prospect:{Style.RESET_ALL} {elapsed/len(prospects):.2f}s")
-    print(f"{Fore.GREEN}Time savings:{Style.RESET_ALL} ~7 hours of manual work automated")
+    print(
+        f"{Fore.GREEN}Avg time per prospect:{Style.RESET_ALL} {elapsed/len(prospects):.2f}s"
+    )
+    print(
+        f"{Fore.GREEN}Time savings:{Style.RESET_ALL} ~7 hours of manual work automated"
+    )
     print(f"{Fore.CYAN}{'='*80}{Style.RESET_ALL}\n")
 
     print(f"{Fore.YELLOW}Output files saved to:{Style.RESET_ALL}")
