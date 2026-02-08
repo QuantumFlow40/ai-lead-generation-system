@@ -142,7 +142,7 @@ This is the portfolio showcase script. It must:
 
 ---
 
-## Phase 8: Sample Data ❌
+## Phase 8: Sample Data ✅
 
 Create `data/sample_input.csv` with 10 realistic German companies:
 
