@@ -252,10 +252,24 @@ def main() -> None:
     if args.generate_emails:
         print(f"{Fore.CYAN}[3/4] Generating personalized emails...{Style.RESET_ALL}")
         try:
-            generator = EmailGenerator(api_key=config.get("anthropic_api_key", ""))
-            all_emails = generator.generate_emails(
-                prospects, num_variants=args.email_variants
+            generator = EmailGenerator(
+                api_key=config.get("anthropic_api_key", ""),
+                num_variants=args.email_variants,
             )
+            email_results = generator.generate_emails(prospects)
+
+            # Flatten nested results for display and CSV export
+            all_emails = []
+            for result in email_results:
+                info = result["prospect_info"]
+                for email in result["emails"]:
+                    flat_email = {
+                        "company_name": info.get("company_name", ""),
+                        "contact_name": info.get("contact_name", ""),
+                        **email,
+                    }
+                    all_emails.append(flat_email)
+
             print_email_sample(all_emails)
 
         except Exception as e:
