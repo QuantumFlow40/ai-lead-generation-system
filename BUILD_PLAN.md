@@ -78,7 +78,7 @@ Responsibilities:
 
 ---
 
-## Phase 5: Utilities Module ❌
+## Phase 5: Utilities Module ✅
 
 Create `src/utils.py` — shared helper functions.
 
