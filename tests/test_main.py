@@ -46,6 +46,8 @@ class TestMainCLI:
             assert args.enrich is False
             assert args.generate_emails is False
             assert args.email_variants == 5
+            assert args.score is False
+            assert args.format == "csv"
 
     def test_parse_arguments_custom(self):
         """Test argument parser handles custom values."""
@@ -63,6 +65,9 @@ class TestMainCLI:
                 "--generate_emails",
                 "--email_variants",
                 "3",
+                "--score",
+                "--format",
+                "json",
             ],
         ):
             args = parse_arguments()
@@ -72,6 +77,8 @@ class TestMainCLI:
             assert args.enrich is True
             assert args.generate_emails is True
             assert args.email_variants == 3
+            assert args.score is True
+            assert args.format == "json"
 
     def test_print_prospect_preview(self, sample_prospects):
         """Test prospect preview printing."""
@@ -123,10 +130,32 @@ class TestMainCLI:
         assert "Test Subject" in output
         assert "Professional" in output
 
+    def test_print_metrics_summary(self):
+        """Test pipeline metrics summary printing."""
+        from src.main import print_metrics_summary
+
+        metrics = {
+            "prospects_found": 10,
+            "duplicates_removed": 2,
+            "enriched": 8,
+            "emails_generated": 40,
+            "total_time": 5.5,
+            "step_times": {"Scraping": 1.2, "Enrichment": 3.1},
+        }
+
+        captured_output = StringIO()
+        with patch("sys.stdout", captured_output):
+            print_metrics_summary(metrics)
+
+        output = captured_output.getvalue()
+        assert "10" in output
+        assert "Scraping" in output
+
+    @patch("src.main.generate_summary_report")
     @patch("src.main.save_to_csv")
     @patch("src.main.ProspectScraper")
     def test_main_without_enrichment_or_emails(
-        self, mock_scraper_class, mock_save_csv, sample_prospects, capsys
+        self, mock_scraper_class, mock_save_csv, mock_report, sample_prospects, capsys
     ):
         """Test main runs successfully without enrichment or email generation."""
         mock_scraper = Mock()
