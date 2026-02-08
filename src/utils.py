@@ -72,13 +72,13 @@ def load_config() -> Dict[str, str]:
 def print_banner() -> None:
     """Print colored ASCII art banner for the lead generation tool."""
     banner = """
-    ╔═══════════════════════════════════════════════════════════╗
-    ║                                                           ║
-    ║           🎯  AI Lead Generation System  🎯               ║
-    ║                                                           ║
-    ║     Turn cold leads into warm conversations with AI      ║
-    ║                                                           ║
-    ╚═══════════════════════════════════════════════════════════╝
+    ==============================================================
+
+              AI Lead Generation System
+
+         Turn cold leads into warm conversations with AI
+
+    ==============================================================
     """
     print(f"{Fore.CYAN}{banner}{Style.RESET_ALL}")
 
