@@ -22,7 +22,7 @@ Create the full project scaffolding:
 
 ---
 
-## Phase 2: Scraper Module ❌
+## Phase 2: Scraper Module ✅
 
 Create `src/scraper.py` — the ProspectScraper class.
 
