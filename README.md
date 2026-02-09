@@ -10,6 +10,7 @@ An intelligent lead generation and outreach automation tool that discovers prosp
 - **AI-Powered Enrichment** - Extract pain points, value propositions, and company context using Claude
 - **Personalized Email Generation** - Create 5 tone variants per prospect (ROI-focused, consultative, social proof, urgency, warm intro)
 - **94% Time Savings** - Reduce lead research from 45 min to 3 min per prospect
+- **Streamlit Web App** - Interactive web UI for non-technical users with filters, lead scoring, and one-click export
 - **Portfolio-Ready Demo** - Run full pipeline without API keys for demonstrations
 
 ## Quick Start
@@ -20,6 +21,12 @@ python demo_runner.py
 
 # Run the full pipeline
 python -m src.main --industry SaaS --limit 10 --enrich --generate_emails
+```
+
+### Web App
+Launch the Streamlit web interface:
+```bash
+streamlit run app.py
 ```
 
 ## Tech Stack
@@ -43,8 +50,8 @@ python -m src.main --industry SaaS --limit 10 --enrich --generate_emails
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/lead-gen-system.git
-cd lead-gen-system
+git clone https://github.com/QuantumFlow40/ai-lead-generation-system.git
+cd ai-lead-generation-system
 ```
 
 ### 2. Install dependencies
