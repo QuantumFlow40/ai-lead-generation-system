@@ -201,6 +201,15 @@ All functions include type hints and Google-style docstrings.
 - [ ] Webhook support for automation
 - [ ] Web dashboard UI
 
+## Development Notes
+
+This project was built using an AI-assisted development workflow.
+Claude was used as a coding assistant to accelerate implementation.
+
+System design, project structure, feature decisions, testing,
+and iteration were guided and validated by the author.
+All code was reviewed, tested, and refined manually.
+
 ## License
 
 MIT License - see LICENSE file for details
